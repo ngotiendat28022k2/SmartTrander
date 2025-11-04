@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Trader VN</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.png" alt="Smart Trader VN" />
+        <p class="username">@smart.trader.vn</p>
+      </div>
+
+      <div class="links">
+        <a href="https://zalo.me/g/xxxxxxxx" target="_blank" class="link-item">
+          <img src="logo.png" alt="Zalo Smart Trader VN" />
+          <span>ZALO SMART TRADER VN</span>
+        </a>
+
+        <a href="https://t.me/xxxxxxxx" target="_blank" class="link-item">
+          <img src="logo.png" alt="Tele Channel Smart Trader" />
+          <span>TELE CHANNEL SMART TRADER</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 🔘 Nút luôn hiện -->
+    <button id="open-browser-btn">🌐 Mở trong trình duyệt</button>
+
+    <script>
+      document
+        .getElementById("open-browser-btn")
+        .addEventListener("click", () => {
+          const url = window.location.href;
+          try {
+            // Thử mở bằng Chrome (Android)
+            window.location.href =
+              "googlechrome://" + url.replace(/^https?:\/\//, "");
+            setTimeout(() => {
+              window.open(url, "_blank");
+            }, 500);
+          } catch (e) {
+            // Mở bình thường (iOS hoặc PC)
+            window.open(url, "_blank");
+          }
+        });
+    </script>
+  </body>
+</html>
